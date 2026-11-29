@@ -1,0 +1,938 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>IA para Calouros</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #f2f6f5;
+  --surface: #ffffff;
+  --surface-2: #e7efed;
+  --ink: #12262b;
+  --muted: #4a6068;
+  --line: #d3e0dd;
+  --accent: #0e7c70;
+  --accent-soft: #d7eeea;
+  --accent-ink: #ffffff;
+  --warm: #a84b08;
+  --warm-soft: #fbebd3;
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1b1f;
+    --surface: #14282d;
+    --surface-2: #1a3238;
+    --ink: #e6f1ef;
+    --muted: #9db5b3;
+    --line: #264248;
+    --accent: #4fd1bf;
+    --accent-soft: #14383a;
+    --accent-ink: #062524;
+    --warm: #f5b565;
+    --warm-soft: #3a2b14;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1b1f;
+  --surface: #14282d;
+  --surface-2: #1a3238;
+  --ink: #e6f1ef;
+  --muted: #9db5b3;
+  --line: #264248;
+  --accent: #4fd1bf;
+  --accent-soft: #14383a;
+  --accent-ink: #062524;
+  --warm: #f5b565;
+  --warm-soft: #3a2b14;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+}
+p { margin: 0 0 1rem; max-width: 68ch; }
+strong { font-weight: 600; }
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.hero {
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--line);
+  padding-block: 3rem 3.25rem;
+}
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.9rem;
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+  font-weight: 700;
+  max-width: 18ch;
+}
+.hero p.intro {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-top: 1.1rem;
+  max-width: 60ch;
+}
+.flows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 2rem;
+  max-width: 760px;
+}
+.flow {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.flow .tag { margin-bottom: 10px; }
+.flow-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+.chip {
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-weight: 500;
+}
+.arrow { color: var(--muted); }
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.tag.a { background: var(--accent-soft); color: var(--accent); }
+.tag.b { background: var(--warm-soft); color: var(--warm); }
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 56px;
+  padding-block: 2.5rem 4rem;
+}
+.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.toc-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.1rem 0 0.4rem;
+  max-width: none;
+}
+.toc-title:first-child { margin-top: 0; }
+.toc a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  padding: 6px 10px;
+  border-left: 2px solid var(--line);
+}
+.toc a:hover { color: var(--ink); }
+.toc a.on {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+main { min-width: 0; }
+.theme-head { padding-bottom: 0.5rem; }
+.theme-head + .topic { border-top: 0; }
+.theme-head h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  font-weight: 700;
+  margin-top: 0.4rem;
+}
+.theme-head.second { margin-top: 3.5rem; }
+
+.topic {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+.topic-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 1.4rem;
+}
+.num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 8px;
+  flex: none;
+}
+.topic-head h3 {
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 700;
+}
+.sub {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 1.8rem 0 0.6rem;
+}
+.muted { color: var(--muted); }
+
+.nest {
+  margin: 1.5rem 0 2rem;
+  max-width: 600px;
+}
+.ring {
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+}
+.ring > span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+.r1 { background: var(--surface-2); }
+.r2 { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.r3 { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+.r4 { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.r4 > span { margin: 0; }
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1rem 0 0;
+}
+.term {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.term b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+}
+.term span { color: var(--muted); font-size: 0.97rem; line-height: 1.6; }
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 1.5rem 0;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout h4 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.callout.warm { background: var(--warm-soft); border-color: transparent; }
+.callout.soft { background: var(--accent-soft); border-color: transparent; }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 1rem 0;
+}
+.col {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+.col .tag { margin-bottom: 12px; }
+.facts { margin: 0; }
+.facts dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 2px 0 0; line-height: 1.6; }
+
+.list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  max-width: 72ch;
+}
+.list li:last-child { border-bottom: 0; }
+.list li strong { display: block; font-family: var(--font-display); font-size: 1.02rem; }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  margin: 1rem 0 1.5rem;
+}
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.97rem; }
+th, td { text-align: left; padding: 12px 16px; vertical-align: top; }
+th {
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+td { border-top: 1px solid var(--line); }
+td:first-child { font-weight: 600; }
+
+.points { margin: 0.5rem 0 0; padding-left: 1.3rem; max-width: 68ch; }
+.points li { margin-bottom: 0.7rem; padding-left: 0.2rem; }
+
+.phases {
+  list-style: none;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  counter-reset: fase;
+}
+.phases li {
+  counter-increment: fase;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+.phases li::before {
+  content: counter(fase);
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.phases b { display: block; font-family: var(--font-display); margin-bottom: 2px; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1rem 0;
+}
+.item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.item b { display: block; font-family: var(--font-display); margin-bottom: 4px; font-size: 1.02rem; }
+.item span { color: var(--muted); font-size: 0.97rem; line-height: 1.6; }
+
+.risks { margin: 0.5rem 0 0; }
+.risk {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.risk:last-child { border-bottom: 0; }
+.risk h4 { font-size: 1.05rem; color: var(--warm); }
+.risk p { margin: 0; }
+
+.sources {
+  margin-top: 1.8rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.9rem;
+}
+.sources summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.sources ul { margin: 0.7rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; line-height: 1.55; }
+.sources li { margin-bottom: 0.3rem; overflow-wrap: anywhere; }
+
+.letter {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(22px, 4.5vw, 48px);
+  margin-top: 0.5rem;
+}
+.letter .greet {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+.letter h4 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.7rem;
+  color: var(--accent);
+}
+.letter ul, .letter ol { max-width: 68ch; padding-left: 1.3rem; }
+.letter li { margin-bottom: 0.7rem; padding-left: 0.2rem; }
+.phrase {
+  margin: 2rem 0 0;
+  padding: 22px 24px;
+  background: var(--accent-soft);
+  border-radius: 14px;
+}
+.phrase small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.phrase q {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.25;
+  quotes: "“" "”";
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer p { margin: 0; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0 3rem; }
+  .toc {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    flex-direction: row;
+    gap: 8px;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: var(--bg);
+    padding: 12px 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-title { display: none; }
+  .toc a {
+    flex: none;
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+  .toc a.on { border-color: var(--accent); }
+  .topic { scroll-margin-top: 72px; }
+}
+@media (max-width: 640px) {
+  .flows, .pair, .terms, .grid2, .phases { grid-template-columns: minmax(0, 1fr); }
+  .risk { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  body { font-size: 16.5px; }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Tutorial digital · Ingressantes de 2027</p>
+    <h1>IA tradicional e IA generativa, sem complicação</h1>
+    <p class="intro">Este guia explica, em linguagem simples, o que é cada tipo de inteligência artificial, como a IA generativa cria conteúdo e como usá-la com responsabilidade. Cada termo técnico é explicado na primeira vez que aparece, e cada tópico termina com as fontes.</p>
+    <div class="flows">
+      <div class="flow">
+        <span class="tag a">IA tradicional</span>
+        <div class="flow-line"><span class="chip">dados</span><span class="arrow">→</span><span class="chip">previsão ou classificação</span></div>
+      </div>
+      <div class="flow">
+        <span class="tag b">IA generativa</span>
+        <div class="flow-line"><span class="chip">prompt</span><span class="arrow">→</span><span class="chip">conteúdo novo</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap shell">
+  <nav class="toc" aria-label="Tópicos do guia">
+    <p class="toc-title">Tema 1 · Diferenças</p>
+    <a href="#topico-1-1">1.1 O que é IA</a>
+    <a href="#topico-1-2">1.2 IA tradicional</a>
+    <a href="#topico-1-3">1.3 IA generativa</a>
+    <a href="#topico-1-4">1.4 Características</a>
+    <a href="#topico-1-5">1.5 Exemplos tradicionais</a>
+    <a href="#topico-1-6">1.6 Exemplos generativos</a>
+    <a href="#topico-1-7">1.7 Comparação</a>
+    <p class="toc-title">Tema 2 · Fundamentos</p>
+    <a href="#topico-2-1">2.1 Conceito</a>
+    <a href="#topico-2-2">2.2 Como a IA cria</a>
+    <a href="#topico-2-3">2.3 Ferramentas</a>
+    <a href="#topico-2-4">2.4 Benefícios</a>
+    <a href="#topico-2-5">2.5 Limitações e riscos</a>
+    <a href="#topico-2-6">2.6 Uso ético</a>
+    <p class="toc-title">Para finalizar</p>
+    <a href="#carta">Carta ao calouro</a>
+  </nav>
+
+  <main>
+    <div class="theme-head">
+      <p class="eyebrow">Tema 1</p>
+      <h2>Diferenças entre IA tradicional e IA generativa</h2>
+    </div>
+
+    <section class="topic" id="topico-1-1">
+      <div class="topic-head"><span class="num">1.1</span><h3>O que é Inteligência Artificial</h3></div>
+      <p>Inteligência Artificial (IA) é a tecnologia que permite a computadores simular coisas que costumamos associar aos humanos, como aprender, entender a linguagem, resolver problemas e tomar decisões. Aplicativos com IA conseguem identificar objetos, entender e responder à linguagem humana e aprender com novas informações.</p>
+      <p>Um jeito fácil de imaginar é uma boneca russa. A IA contém o aprendizado de máquina, que cria modelos treinando um algoritmo para fazer previsões ou decisões a partir de dados. Dentro dele fica o aprendizado profundo, e dentro dele a IA generativa.</p>
+      <div class="nest" role="img" aria-label="Boneca russa: a IA contém o aprendizado de máquina, que contém o aprendizado profundo, que contém a IA generativa">
+        <div class="ring r1"><span>Inteligência Artificial</span>
+          <div class="ring r2"><span>Aprendizado de máquina</span>
+            <div class="ring r3"><span>Aprendizado profundo</span>
+              <div class="ring r4"><span>IA generativa</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h4 class="sub">Termos importantes</h4>
+      <div class="terms">
+        <div class="term"><b>Algoritmo</b><span>Uma sequência de passos que o computador segue para resolver algo, como uma receita de bolo.</span></div>
+        <div class="term"><b>Aprendizado de máquina (machine learning)</b><span>Em vez de alguém escrever todas as regras, o computador aprende padrões olhando muitos exemplos. Isso permite tomar decisões ou fazer previsões sem instruções escritas uma a uma.</span></div>
+        <div class="term"><b>Aprendizado profundo (deep learning)</b><span>Um tipo de aprendizado de máquina que usa redes neurais com muitas camadas. As redes neurais profundas imitam, de forma mais próxima, o poder de decisão do cérebro humano.</span></div>
+        <div class="term"><b>Rede neural</b><span>Um sistema de "nós" conectados em camadas, inspirado nos neurônios do cérebro. Ele funciona bem para achar padrões complexos em grandes quantidades de dados.</span></div>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener">IBM, "What is artificial intelligence (AI)?"</a></li>
+          <li><a href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noopener">IBM, "What is machine learning?"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-1-2">
+      <div class="topic-head"><span class="num">1.2</span><h3>O que é IA tradicional</h3></div>
+      <p>"IA tradicional" é o nome que muitos textos usam para a IA criada para <strong>uma tarefa específica</strong>: classificar, prever ou detectar algo. Ela aparece também como "IA preditiva" ou "IA estreita".</p>
+      <p>A IA estreita foca em uma única tarefa e tem dois caminhos: a baseada em regras, em que se dão regras para a máquina seguir, e a baseada em exemplos, em que ela aprende com exemplos.</p>
+      <div class="callout soft">
+        <h4>Exemplo: o filtro de spam</h4>
+        <p>Num sistema de regras, uma pessoa precisa criar à mão os critérios do que é spam. No aprendizado de máquina, basta escolher um algoritmo e uma boa quantidade de exemplos.</p>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.ibm.com/design/ai/basics/ai" target="_blank" rel="noopener">IBM Design for AI, "What is artificial intelligence?"</a></li>
+          <li><a href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noopener">IBM, "What is machine learning?"</a></li>
+          <li><a href="https://www.elastic.co/blog/traditional-ai-vs-generative-ai" target="_blank" rel="noopener">Elastic, "Traditional AI vs. generative AI"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-1-3">
+      <div class="topic-head"><span class="num">1.3</span><h3>O que é IA generativa</h3></div>
+      <p>IA generativa é a inteligência artificial capaz de criar conteúdo novo, como texto, imagens, vídeo, áudio ou código de programação, a partir de um pedido do usuário. Esse pedido se chama <strong>prompt</strong>, que é o texto de comando que você escreve para a IA.</p>
+      <p>Esse conteúdo novo não surge do nada. Antes de ser usada, ela passa por um <strong>treinamento</strong>, no qual aprende com uma quantidade enorme de dados, como textos, imagens e vídeos. Esses são os <strong>dados de treinamento</strong>. Com eles, o modelo aprende padrões e depois os usa para criar algo parecido com o que aprendeu, mas que não é uma cópia. Por isso, "novo" quer dizer "nunca feito antes desse jeito", e não "feito do zero".</p>
+      <div class="callout soft">
+        <p>Um ponto importante, dito pelo próprio Google: a IA generativa não é um ser humano, não pensa por conta própria nem sente emoções. Ela é muito boa em encontrar padrões.</p>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.ibm.com/think/topics/generative-ai" target="_blank" rel="noopener">IBM, "What is generative AI?"</a></li>
+          <li><a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener">IBM, "What is artificial intelligence (AI)?"</a></li>
+          <li><a href="https://cloud.google.com/use-cases/generative-ai" target="_blank" rel="noopener">Google Cloud, "Generative AI use cases and definition"</a></li>
+          <li><a href="https://support.google.com/websearch/answer/13954172" target="_blank" rel="noopener">Google, "Learn about generative AI"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-1-4">
+      <div class="topic-head"><span class="num">1.4</span><h3>Principais características de cada uma</h3></div>
+      <div class="pair">
+        <div class="col">
+          <span class="tag a">IA tradicional</span>
+          <dl class="facts">
+            <dt>Objetivo</dt><dd>Analisar dados, fazer previsões e automatizar tarefas baseadas em regras.</dd>
+            <dt>Dados</dt><dd>Consegue funcionar com conjuntos de dados menores e estruturados. Dados estruturados são organizados em tabelas, como uma planilha.</dd>
+            <dt>Especialização</dt><dd>Cada sistema é feito para um trabalho bem definido e não pode ser reaproveitado sem ser treinado de novo.</dd>
+            <dt>Transparência</dt><dd>Costuma ser mais fácil de entender e explicar.</dd>
+          </dl>
+        </div>
+        <div class="col">
+          <span class="tag b">IA generativa</span>
+          <dl class="facts">
+            <dt>Objetivo</dt><dd>Gerar conteúdo novo e se adaptar a entradas diferentes.</dd>
+            <dt>Dados</dt><dd>Precisa de conjuntos de dados enormes e de muita capacidade de computação.</dd>
+            <dt>Forma de responder</dt><dd>Trabalha por probabilidade, gerando respostas a partir de padrões estatísticos, com algum grau de aleatoriedade. Por isso, a mesma pergunta pode render respostas diferentes.</dd>
+            <dt>Transparência</dt><dd>Os modelos de aprendizado profundo costumam funcionar como "caixas-pretas", e fica mais difícil entender como chegaram a uma resposta.</dd>
+          </dl>
+        </div>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.elastic.co/blog/traditional-ai-vs-generative-ai" target="_blank" rel="noopener">Elastic, "Traditional AI vs. generative AI"</a></li>
+          <li><a href="https://www.eweek.com/de/artificial-intelligence/generative-ai-vs-ai/" target="_blank" rel="noopener">eWeek, "Generative AI vs AI: Key Differences Explained"</a></li>
+          <li><a href="https://girlswhocode.com/news/notallaiisgenerative" target="_blank" rel="noopener">Girls Who Code, "Not All AI Is Generative"</a></li>
+          <li><a href="https://expressvpn.com/blog/what-is-narrow-ai/" target="_blank" rel="noopener">ExpressVPN, "What is narrow AI?"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-1-5">
+      <div class="topic-head"><span class="num">1.5</span><h3>Exemplos de aplicações da IA tradicional</h3></div>
+      <ul class="list">
+        <li><strong>Filtro de spam do e-mail</strong>Filtros simples de regras não funcionam bem, porque os spammers mudam as mensagens rapidamente. Por isso, o aprendizado de máquina é usado para acompanhar.</li>
+        <li><strong>Detecção de fraude em bancos</strong>Bancos e redes de pagamento dependem bastante dessa IA para detectar fraudes.</li>
+        <li><strong>Recomendações do tipo "você também pode gostar"</strong>Esses sistemas analisam seu histórico de navegação e compras e comparam com padrões de milhões de outros compradores. Netflix e Spotify são exemplos.</li>
+        <li><strong>Previsão de demanda e manutenção de máquinas</strong>Também aparecem como casos típicos de aprendizado de máquina tradicional.</li>
+        <li><strong>Saúde</strong>Modelos que preveem quais pacientes têm maior chance de voltar ao hospital ou piorar.</li>
+      </ul>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://emerj.com/ai-sector-overviews/everyday-examples-of-ai/" target="_blank" rel="noopener">Emerj, "Everyday examples of AI"</a></li>
+          <li><a href="https://expressvpn.com/blog/what-is-narrow-ai/" target="_blank" rel="noopener">ExpressVPN, "What is narrow AI?"</a></li>
+          <li><a href="https://dev.to/datta_kharad_3fd1383b5036/generative-ai-vs-traditional-machine-learning-on-aws-2e9h" target="_blank" rel="noopener">DEV Community, "Generative AI vs Traditional Machine Learning on AWS"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-1-6">
+      <div class="topic-head"><span class="num">1.6</span><h3>Exemplos de aplicações da IA generativa</h3></div>
+      <ul class="list">
+        <li><strong>Chatbots que conversam, resumem e escrevem textos</strong>ChatGPT, Gemini e Claude.</li>
+        <li><strong>Geração de imagens a partir de texto</strong>DALL·E e Midjourney.</li>
+        <li><strong>Ajuda na programação</strong>O GitHub Copilot gera código a partir de descrições escritas em linguagem natural.</li>
+        <li><strong>Áudio, vídeo e música</strong>Criação e edição de sons e vídeos a partir de pedidos escritos.</li>
+        <li><strong>Educação</strong>Criação de material de estudo, tutoria personalizada e resumos automáticos.</li>
+      </ul>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.upgrad.com/blog/generative-ai-examples" target="_blank" rel="noopener">UpGrad, "Generative AI Examples"</a></li>
+          <li><a href="https://www.techtarget.com/searchenterpriseai/feature/35-AI-content-generators-to-explore-in-2026" target="_blank" rel="noopener">TechTarget, "35 AI content generators to explore in 2026"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-1-7">
+      <div class="topic-head"><span class="num">1.7</span><h3>Comparação entre as duas</h3></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspecto</th><th>IA tradicional</th><th>IA generativa</th></tr></thead>
+          <tbody>
+            <tr><td>Pergunta que responde</td><td>"O que vai acontecer?" ou "Isso é de que tipo?"</td><td>"O que posso criar?"</td></tr>
+            <tr><td>Resultado</td><td>Uma previsão, classificação ou alerta</td><td>Texto, imagem, código, áudio ou vídeo novos</td></tr>
+            <tr><td>Dados</td><td>Menores e mais organizados</td><td>Enormes e variados (textos, imagens, códigos)</td></tr>
+            <tr><td>Foco</td><td>Uma tarefa específica</td><td>Muitas tarefas diferentes</td></tr>
+            <tr><td>Explicação</td><td>Mais fácil de entender</td><td>Mais difícil ("caixa-preta")</td></tr>
+            <tr><td>Tipo de erro</td><td>Previsão errada</td><td>Resposta que parece correta, mas é inventada</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Segundo as fontes, a diferença de objetivo é esta: a IA generativa cria conteúdo novo, como texto, imagem e vídeo, conforme o pedido do usuário, enquanto a IA preditiva prevê eventos e resultados futuros.</p>
+      <h4 class="sub">Duas observações importantes</h4>
+      <ol class="points">
+        <li><strong>Uma não substitui a outra.</strong> As duas são cada vez mais usadas juntas. A AWS dá um exemplo: um chatbot empresarial pode gerar modelos de e-mail com IA generativa e analisar dados existentes para prever as vendas do próximo trimestre com IA preditiva.</li>
+        <li><strong>Elas têm um parentesco.</strong> A IA generativa costuma usar processos de previsão para adivinhar, aos poucos, a próxima parte do conteúdo. Por isso, a fronteira não é tão rígida quanto parece.</li>
+      </ol>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.ibm.com/blog/generative-ai-vs-predictive-ai-whats-the-difference/" target="_blank" rel="noopener">IBM, "Generative AI vs. predictive AI"</a></li>
+          <li><a href="https://aws.amazon.com/what-is/difference-between-generative-ai-and-predictive-ai/" target="_blank" rel="noopener">AWS, "Difference between generative AI and predictive AI"</a></li>
+          <li><a href="https://www.techtarget.com/ai/tip/Generative-AI-vs-predictive-AI-Understanding-the-differences" target="_blank" rel="noopener">TechTarget, "Generative AI vs. predictive AI"</a></li>
+          <li><a href="https://fin.ai/learn/generative-ai-vs-traditional-ai" target="_blank" rel="noopener">Fin, "Generative AI vs. Traditional AI"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <div class="theme-head second">
+      <p class="eyebrow">Tema 2</p>
+      <h2>Fundamentos da IA generativa</h2>
+    </div>
+
+    <section class="topic" id="topico-2-1">
+      <div class="topic-head"><span class="num">2.1</span><h3>Conceito</h3></div>
+      <p>A IA generativa é um tipo de aprendizado de máquina que aprende com muitos exemplos e depois cria algo parecido, mas novo. Os modelos guardam uma versão simplificada dos dados de treino e a usam para criar trabalhos parecidos, mas não idênticos, aos originais.</p>
+      <p>Ela começa com o <strong>modelo de fundação (foundation model)</strong>: um modelo de aprendizado profundo que serve de base para vários tipos de aplicações de IA generativa. Pense nele como um estudante que leu uma biblioteca inteira e depois é "especializado" para tarefas diferentes.</p>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener">IBM, "What is artificial intelligence (AI)?"</a></li>
+          <li><a href="https://www.ibm.com/think/topics/generative-ai" target="_blank" rel="noopener">IBM, "What is generative AI?"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-2-2">
+      <div class="topic-head"><span class="num">2.2</span><h3>Como a IA cria textos, imagens, códigos e outros conteúdos</h3></div>
+      <p>O processo geral tem três fases:</p>
+      <ol class="phases">
+        <li><b>Treinamento</b>Cria o modelo de fundação.</li>
+        <li><b>Ajuste</b>Adapta o modelo a uma aplicação específica.</li>
+        <li><b>Geração e avaliação</b>Gera conteúdo, avalia e faz novos ajustes para melhorar a precisão.</li>
+      </ol>
+
+      <h4 class="sub">Como cria textos</h4>
+      <p>Os modelos de texto se chamam <strong>LLMs (Large Language Models, ou modelos de linguagem de grande escala)</strong>. São algoritmos de aprendizado profundo que reconhecem, resumem, traduzem, preveem e geram conteúdo usando conjuntos de dados muito grandes.</p>
+      <p>Na prática, funciona como o corretor do celular, só que muito mais poderoso. O modelo prevê qual é o próximo "token" mais provável, acrescenta ao texto e repete o processo. Um <strong>token</strong> é um pedacinho de texto, que pode ser uma palavra ou parte dela. O processo de tokenização divide o texto nessas unidades menores.</p>
+      <p>Essas ferramentas usam uma arquitetura chamada <strong>transformer</strong>: uma rede neural que aprende o contexto e o significado acompanhando as relações entre as palavras de uma sequência. Os transformers foram apresentados pelo Google em 2017, no artigo "Attention Is All You Need". O "segredo" é a <strong>atenção</strong>, mecanismo que permite ao modelo ligar palavras que estão distantes na frase.</p>
+
+      <h4 class="sub">Como cria imagens</h4>
+      <p>Muitas ferramentas usam <strong>modelos de difusão</strong>. O processo tem duas etapas: adicionar ruído a imagens reais até quase não serem reconhecidas e treinar uma rede neural para reverter isso. Ruído é como o "chuvisco" da TV antiga. Depois de treinado, o modelo começa com ruído aleatório e gera uma imagem nova do zero, guiado pelo prompt.</p>
+      <p>Não é uma cópia de imagens guardadas: o modelo aprende a estrutura das imagens, como formas, texturas e iluminação, e usa esse conhecimento para criar.</p>
+
+      <h4 class="sub">Como cria códigos</h4>
+      <p>Código de programação também é uma sequência, como um texto. Programadores podem usar LLMs para gerar código a partir de descrições em linguagem natural.</p>
+
+      <h4 class="sub">Outros conteúdos</h4>
+      <p>Existem modelos de fundação para imagem, vídeo, som e música, e também modelos multimodais, que lidam com vários tipos de conteúdo. <strong>Multimodal</strong> quer dizer que um mesmo modelo trabalha com mais de um tipo de dado, como texto e imagem.</p>
+
+      <h4 class="sub">Dois termos úteis</h4>
+      <div class="terms">
+        <div class="term"><b>Ajuste fino (fine-tuning)</b><span>Treinar um pouco mais um modelo já pronto para uma tarefa específica.</span></div>
+        <div class="term"><b>RAG (geração com recuperação de informações)</b><span>Garante que o app de IA tenha acesso às informações mais atuais, e as fontes consultadas ficam transparentes para o usuário.</span></div>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener">IBM, "What is artificial intelligence (AI)?"</a></li>
+          <li><a href="https://www.ibm.com/think/topics/generative-ai" target="_blank" rel="noopener">IBM, "What is generative AI?"</a></li>
+          <li><a href="https://www.nvidia.com/en-us/glossary/data-science/large-language-models/" target="_blank" rel="noopener">NVIDIA, "Large Language Models Explained"</a></li>
+          <li><a href="https://blogs.nvidia.com/blog/2020/05/21/what-is-a-transformer-model/" target="_blank" rel="noopener">NVIDIA, "What Is a Transformer Model?"</a></li>
+          <li><a href="https://www.ibm.com/think/topics/diffusion-models" target="_blank" rel="noopener">IBM, "What are diffusion models?"</a></li>
+          <li><a href="https://cloudinary.com/guides/models/diffusion-model" target="_blank" rel="noopener">Cloudinary, "Diffusion model guide"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-2-3">
+      <div class="topic-head"><span class="num">2.3</span><h3>Exemplos de ferramentas disponíveis atualmente</h3></div>
+      <div class="grid2">
+        <div class="item"><b>Chatbots de texto</b><span>ChatGPT, Claude e Gemini.</span></div>
+        <div class="item"><b>Imagens e música</b><span>Midjourney, DALL·E 3 e Suno estão entre as plataformas líderes.</span></div>
+        <div class="item"><b>Assistentes dentro de programas</b><span>O Copilot da Microsoft está embutido no Windows, no Microsoft 365 e em ferramentas de desenvolvimento, e ajuda a gerar e resumir textos, analisar dados e programar.</span></div>
+        <div class="item"><b>Para programar</b><span>GitHub Copilot.</span></div>
+      </div>
+      <p class="muted">Esta lista muda rápido: novas ferramentas surgem e outras mudam seus recursos.</p>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://builtin.com/artificial-intelligence/generative-ai-tools" target="_blank" rel="noopener">Built In, "28 Top Generative AI Tools"</a></li>
+          <li><a href="https://www.techtarget.com/searchenterpriseai/feature/35-AI-content-generators-to-explore-in-2026" target="_blank" rel="noopener">TechTarget, "35 AI content generators to explore in 2026"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-2-4">
+      <div class="topic-head"><span class="num">2.4</span><h3>Benefícios do uso da IA</h3></div>
+      <div class="grid2">
+        <div class="item"><b>Produtividade</b><span>A OCDE (organização internacional que estuda economia e políticas públicas) revisou experimentos e concluiu que vários estudos apoiam o potencial da IA generativa de aumentar a produtividade.</span></div>
+        <div class="item"><b>Ajuda a quem está começando</b><span>Pessoas com menos experiência tendem a ter os maiores ganhos.</span></div>
+        <div class="item"><b>Foco no que importa</b><span>Ao cuidar de tarefas bem definidas, a IA deixa as pessoas livres para atividades de maior valor.</span></div>
+        <div class="item"><b>Aprendizado</b><span>Pode oferecer apoio personalizado e ampliar o acesso ao conhecimento.</span></div>
+      </div>
+      <div class="callout warm">
+        <p>Cuidado: a OCDE avisa que o resultado depende de como a IA é usada, das habilidades do usuário em avaliar as respostas e do nível de confiança na tecnologia.</p>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://www.oecd.org/en/blogs/2025/07/unlocking-productivity-with-generative-ai-evidence-from-experimental-studies.html" target="_blank" rel="noopener">OCDE, "Unlocking productivity with generative AI"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-2-5">
+      <div class="topic-head"><span class="num">2.5</span><h3>Limitações e riscos</h3></div>
+      <div class="risks">
+        <div class="risk"><h4>Alucinações</h4><p>A IA inventa respostas que parecem corretas. O Google avisa que isso pode acontecer. Acontece porque a IA generativa não "consulta informações" como um site de busca: ela calcula probabilidades do que vem a seguir.</p></div>
+        <div class="risk"><h4>Desinformação</h4><p>Conteúdo falso ou enganoso pode ser gerado e se espalhar com rapidez.</p></div>
+        <div class="risk"><h4>Deepfakes</h4><p>Vídeos, áudios ou imagens falsos criados por IA que parecem reais. Em 2023, imagens falsas de explosões perto do Pentágono e da Casa Branca viralizaram.</p></div>
+        <div class="risk"><h4>Dependência excessiva</h4><p>Confiar demais na IA pode causar prejuízos de longo prazo. Para estudantes, há preocupação de que usá-la como atalho prejudique o aprendizado profundo e o pensamento crítico.</p></div>
+        <div class="risk"><h4>Privacidade</h4><p>Os modelos podem reproduzir, sem querer, informações pessoais ou sensíveis presentes nos dados de treino.</p></div>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://support.google.com/websearch/answer/13954172" target="_blank" rel="noopener">Google, "Learn about generative AI"</a></li>
+          <li><a href="https://itpro.com/technology/artificial-intelligence/ai-hallucinations-what-are-they" target="_blank" rel="noopener">ITPro, "AI hallucinations: What are they?"</a></li>
+          <li><a href="https://oecd.ai/en/generative-ai/issues/risks-and-unknowns" target="_blank" rel="noopener">OCDE, "Generative AI: the risks and the unknowns"</a></li>
+          <li><a href="https://www.oreilly.com/library/view/generative-ai-in/9781394245567/c04.xhtml" target="_blank" rel="noopener">O'Reilly, "Generative AI in Practice"</a></li>
+          <li><a href="https://arxiv.org/pdf/2412.12116" target="_blank" rel="noopener">Elstad, "AI in Education"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="topic" id="topico-2-6">
+      <div class="topic-head"><span class="num">2.6</span><h3>Uso ético e responsável</h3></div>
+      <p>Usar a IA de forma ética é tratá-la como uma <strong>ferramenta de apoio</strong> e não como uma substituta de quem estuda. Pense numa calculadora: ela ajuda, mas se você nunca aprender a conta, não vai saber nem se o resultado faz sentido. Com a IA é igual. O problema aparece quando ela vira uma <strong>muleta</strong>, algo em que você se apoia o tempo todo porque não faz mais o trabalho sozinho.</p>
+
+      <h4 class="sub">Onde a IA ajuda de verdade</h4>
+      <div class="grid2">
+        <div class="item"><b>Estudos</b><span>Explicar um assunto de outro jeito, resumir um texto difícil, tirar dúvidas.</span></div>
+        <div class="item"><b>Pesquisas</b><span>Sugerir palavras-chave, organizar ideias e apontar por onde começar. A pesquisa em si precisa ser confirmada em fontes confiáveis.</span></div>
+        <div class="item"><b>Programação</b><span>Sugerir trechos de código e explicar erros. Um estudo de revisão sobre ensino de programação relata que estudantes que usaram o ChatGPT em tarefas de código tiveram mais produtividade e menos frustração, mas os mesmos estudos apontam limitações.</span></div>
+      </div>
+
+      <h4 class="sub">Por que não ser uma muleta</h4>
+      <p>Há preocupação de que, quando o estudante usa a IA como atalho, o aprendizado profundo e o pensamento crítico fiquem prejudicados. A OCDE chama isso de "linha tênue" entre assistência e dependência excessiva. Além disso, o ganho de produtividade depende da habilidade do usuário em avaliar as respostas. Ou seja, quem não entende o assunto não consegue perceber quando a IA erra.</p>
+
+      <div class="callout warm">
+        <h4>Sempre verificar</h4>
+        <p>A IA comete erros, e o próprio Google avisa que ela é uma tecnologia ainda em desenvolvimento. Os erros acontecem porque ela não consulta informações como um site de busca: ela calcula a probabilidade do que vem a seguir, e por isso pode até inventar uma fonte. Então confirme se a resposta está correta: compare com mais de uma fonte confiável e abra os links para ver se existem. Se a IA errou, corrija no chat, indique a fonte certa e use o botão de feedback para reportar.</p>
+      </div>
+      <details class="sources"><summary>Fontes deste tópico</summary>
+        <ul>
+          <li><a href="https://support.google.com/websearch/answer/13954172" target="_blank" rel="noopener">Google, "Learn about generative AI"</a></li>
+          <li><a href="https://www.oecd.org/en/blogs/2025/07/unlocking-productivity-with-generative-ai-evidence-from-experimental-studies.html" target="_blank" rel="noopener">OCDE, "Unlocking productivity with generative AI"</a></li>
+          <li><a href="https://arxiv.org/pdf/2412.12116" target="_blank" rel="noopener">Elstad, "AI in Education"</a></li>
+          <li><a href="https://arxiv.org/pdf/2510.03884" target="_blank" rel="noopener">Elnaffar e Rashidi, "Teaching with AI: A Systematic Review"</a></li>
+          <li><a href="https://itpro.com/technology/artificial-intelligence/ai-hallucinations-what-are-they" target="_blank" rel="noopener">ITPro, "AI hallucinations: What are they?"</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <div class="theme-head second">
+      <p class="eyebrow">Para finalizar</p>
+      <h2>Uma carta para quem vem aí</h2>
+    </div>
+
+    <section class="topic" id="carta">
+      <article class="letter">
+        <p class="greet">Prezado Calouro de 2027,</p>
+        <p>Parabéns por ter entrado! Pode estar ansioso, mas calma: você chegou até aqui, e isso já é uma vitória. Agora respire, porque a ansiedade ainda vai ter muito trabalho pela frente.</p>
+        <p>No curso de Desenvolvimento de Sistemas (DS), você vai aprender algoritmos, banco de dados e a usar programas que milhares de programadores usam. Aqui as aulas são bem simples, apesar de o conteúdo não ser. Temos aulas teóricas, com slides e apresentações dos professores, mas você vai ter que pôr a mão na massa e fazer o pão. As aulas práticas, ou seja, desenvolver um código, usar programas e realizar pesquisas, são bem frequentes. Portanto, esteja preparado. No começo pode ser difícil de entender, e é normal! Os professores vão exigir muita lógica e usar termos técnicos bizarramente bizarros. Por isso, preste atenção nas aulas e não entre no Poki (a resenha pode ser perigosa).</p>
+
+        <h4>Ao longo do ano, você vai ver</h4>
+        <ul>
+          <li><strong>Java:</strong> linguagem usada por muitas empresas conhecidas.</li>
+          <li><strong>HTML, CSS e JavaScript:</strong> o HTML monta o site, o CSS deixa bonito e o JavaScript faz mexer.</li>
+          <li><strong>SQL e DBDesigner:</strong> o SQL é a linguagem para consultar dados, e o DBDesigner serve para desenhar o banco de dados.</li>
+          <li><strong>Sistemas Embarcados:</strong> hardware, placas de Arduino, energia e tensão.</li>
+          <li><strong>Git e pacote Office:</strong> você aprenderá a enviar projetos com Git e a desmistificar a interface do Word e do Excel.</li>
+        </ul>
+
+        <h4>Meu tema favorito</h4>
+        <p>Banco de dados. Foi muito interessante entender a lógica dos computadores e, de quebra, a minha própria. Descobri como eu penso e como deveria pensar. Um verdadeiro filósofo de máquinas teimosas na hora de rodar código.</p>
+
+        <h4>Três conselhos de amigo</h4>
+        <ol>
+          <li><strong>Use IA, mas com moderação.</strong> Ela é ótima quando o código quebra, porque conserta e ainda explica. Mas se você usar só para responder tudo em minutos, não aprende nada. Use como professor, e não como máquina de tirar nota. Já aconteceu de eu fazer slides com IA e, digamos, o resultado ficou quebrado, no mínimo.</li>
+          <li><strong>Anote tudo em um caderno físico.</strong> Isso me salvou de vários prazos. Também vale usar aplicativo com aviso. A ETEC cobra bastante, então fique esperto. Uma vez esqueci que teria prova de Física e só descobri a fórmula da velocidade de descida das lágrimas de desespero no meio da prova (triste).</li>
+          <li><strong>Nunca deixe para depois, principalmente se você mora longe.</strong> Atividade acumulada estressa e leva ao temido burnout. Faça durante a semana ou reserve um dia só para isso. Ninguém quer parecer um zumbi porque ficou fazendo lição até as 4 da manhã (dor própria :( ).</li>
+        </ol>
+
+        <div class="phrase">
+          <small>A frase que eu queria ter ouvido na primeira semana</small>
+          <q>Prepare-se, eles não vão pegar leve.</q>
+        </div>
+      </article>
+
+      <div class="callout soft">
+        <h4>Declaração de uso de IA (PTIC)</h4>
+        <p>Neste trabalho usei o <strong>Claude (Sonnet 5.5, da Anthropic)</strong> para pesquisar e organizar as informações sobre IA tradicional e IA generativa, ajudar a organizar o projeto, analisar se a carta atendia aos requisitos pedidos e fazer a correção ortográfica e de pontuação da carta. Eu conferi se as informações estavam corretas e se a carta estava fiel ao que eu queria propor, em todas as partes do trabalho. Durante a pesquisa, verifiquei por conta própria se o conteúdo estava correto, pesquisando nos sites usados como fontes, e conferi se a carta atendia a todos os requisitos pedidos. O uso da ferramenta também foi usado para criar este site, sendo <strong>orientado por Felipe Oliveira de Souza</strong>. O acesso à ferramenta ocorreu no período de <strong>24 a 29 de novembro de 2026</strong>.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Tutorial digital sobre inteligência artificial para os estudantes que ingressam em 2027.</p>
+  </div>
+</footer>
+
+<script>
+const toc = document.querySelector('.toc');
+const links = Array.from(document.querySelectorAll('.toc a'));
+const byId = new Map(links.map(function (a) { return [a.getAttribute('href').slice(1), a]; }));
+
+const observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (!entry.isIntersecting) return;
+    const link = byId.get(entry.target.id);
+    if (!link) return;
+    links.forEach(function (l) { l.classList.remove('on'); });
+    link.classList.add('on');
+    if (toc.scrollWidth > toc.clientWidth) {
+      toc.scrollTo({ left: link.offsetLeft - toc.clientWidth / 2 + link.clientWidth / 2 });
+    }
+  });
+}, { rootMargin: '-15% 0px -75% 0px' });
+
+document.querySelectorAll('.topic[id]').forEach(function (section) {
+  observer.observe(section);
+});
+</script>
+
+</body></html>
